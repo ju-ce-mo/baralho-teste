@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mesa de Cartas</title>
+<meta name="description" content="Baralho no celular: o computador embaralha, distribui e é o juiz. Cada um vê só as suas cartas. Sem conta, sem instalar.">
+<meta name="theme-color" content="#0d4a2f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mesa de Cartas">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#13603d;--bg2:#0c4a2e;--bg3:#083822;--ink:#f5f0e4;--mute:rgba(245,240,228,.72);--line:rgba(245,240,228,.26);--acc:#f4c542;--red:#c62a1f;--t0:#f4c542;--t1:#7cc4ff;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+main{max-width:760px;margin:0 auto;padding:0 14px 40px}
+h1,h2,h3{margin:0;line-height:1.1}
+h1{font-size:34px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:22px;font-weight:800}
+p{margin:.4em 0}
+button{font-weight:600;font-size:16px;font-family:inherit;min-height:46px;border-radius:12px;border:0;padding:0 16px;background:var(--acc);color:#1d1606;cursor:pointer;touch-action:manipulation}
+button.g{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.hot{background:var(--red);color:#fff}
+button:disabled{opacity:.4}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+input,select{font-size:16px;font-family:inherit;background:var(--bg3);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;min-height:46px;padding:0 12px;width:100%}
+label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.box{background:var(--bg2);border-radius:18px;padding:16px;margin-top:14px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row>*{flex:1 1 140px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mute{color:var(--mute);font-size:14px}
+.chk{display:flex;align-items:center;gap:10px;min-height:46px;color:var(--ink);font-size:15px;grid-column:1/-1}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--acc);flex:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 0 6px}
+#top b{font-size:18px;font-weight:800}
+#net{font-size:13px;color:var(--mute);text-align:end}
+#net.on::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#5fe08a;margin-inline-end:6px}
+</style>
+<main>
+<div id="top"><b>Mesa de Cartas</b><span id="net"></span></div>
+
+<style>
+#home .hero{padding:18px 0 4px}
+#home .hero p{color:var(--mute);max-width:36em}
+.fan{display:flex;margin:18px 0 6px;height:104px}
+.fan .c{--w:70px;margin-inline-end:-26px}
+.fan .c:nth-child(1){transform:rotate(-14deg) translateY(10px)}.fan .c:nth-child(2){transform:rotate(-6deg)}.fan .c:nth-child(3){transform:rotate(3deg)}.fan .c:nth-child(4){transform:rotate(12deg) translateY(8px)}
+.big{width:100%;min-height:54px;font-size:18px}
+#code{text-transform:uppercase;letter-spacing:.2em;font-weight:800}
+</style>
+<section id="home" hidden>
+  <div class="hero">
+    <div class="fan" id="fan"></div>
+    <h1>Baralho no bolso</h1>
+    <p>O computador embaralha, distribui e é o juiz. Cada um vê só as próprias cartas no celular. Ninguém precisa criar conta nem instalar nada.</p>
+  </div>
+  <div class="box">
+    <label>Seu nome na mesa<input id="name" maxlength="16" autocomplete="nickname" placeholder="Ex.: Juan"></label>
+    <div id="resume"></div>
+    <button class="big" id="bHost" style="margin-top:12px">Criar mesa</button>
+    <div class="row" style="margin-top:10px"><input id="code" maxlength="5" placeholder="CÓDIGO" autocapitalize="characters" autocomplete="off"><button class="g" id="bJoin" style="flex:0 0 auto">Entrar</button></div>
+  </div>
+  <div class="box">
+    <h2>Sem internet?</h2>
+    <p class="mute">Todos usam o mesmo código e cada celular embaralha igual, sem nenhuma conexão. Cada um vê só as suas cartas; o juiz automático fica só no modo online.</p>
+    <button class="g big" id="bOff" style="margin-top:8px">Jogar sem internet</button>
+  </div>
+  <p class="mute" style="margin-top:16px">Dica: no iPhone, abra no Safari, toque em Compartilhar e "Adicionar à Tela de Início" para usar como app e jogar sem internet.</p>
+</section>
+
+<style>
+#lobby .code{font-size:44px;font-weight:800;letter-spacing:.14em}
+#qr{background:#fff;border-radius:12px;padding:10px;width:max-content;max-width:100%}
+#qr svg,#qr img{display:block;width:180px;height:180px}
+.plist{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+.plist li{display:flex;align-items:center;gap:8px;background:var(--bg3);border-radius:12px;padding:6px 6px 6px 12px;min-height:50px}
+.plist li b{flex:1}
+.plist li button{min-height:38px;padding:0 10px;flex:none}
+.dot{width:9px;height:9px;border-radius:50%;background:#777;flex:none}.dot.on{background:#5fe08a}
+.tm{font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;color:#1d1606}
+.tm0{background:var(--t0)}.tm1{background:var(--t1)}
+.games{display:grid;gap:8px;margin-top:10px}
+.games button{text-align:start;display:grid;gap:2px;padding:10px 14px;min-height:60px}
+.games button span{font-weight:400;font-size:14px;opacity:.8}
+.games button.sel{outline:3px solid var(--acc)}
+</style>
+<section id="lobby" hidden></section>
+
+<style>
+#score{display:flex;gap:10px;margin-top:6px}
+#score .sc{flex:1;background:var(--bg2);border-radius:14px;padding:8px 12px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 8px}
+#score .sc b{font-size:15px}
+#score .sc strong{font-size:30px;font-weight:800;grid-row:span 2}
+#score .sc small{color:var(--mute);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#score .sc .inc{display:flex;gap:6px;grid-column:1/-1;margin-top:6px}
+#score .sc .inc button{min-height:36px;flex:1;padding:0}
+#score.many{flex-wrap:wrap}#score.many .sc{flex:1 1 140px}
+#stats{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--mute);margin-top:8px}
+#seats{list-style:none;padding:0;margin:10px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+#seats li{background:var(--bg2);border-radius:999px;padding:5px 11px;font-size:14px;display:flex;gap:6px;align-items:center}
+#seats li.turn{background:var(--acc);color:#1d1606}
+#seats li.me{outline:2px solid var(--ink)}
+#seats i{font-style:normal;opacity:.75;font-size:12px}
+#felt{margin-top:12px;border-radius:22px;padding:16px 12px;background:radial-gradient(120% 90% at 50% 30%,#1c7a4e,#0b4029);box-shadow:inset 0 0 0 6px #5a2d14,inset 0 0 0 8px #8a4a22,inset 0 0 40px rgba(0,0,0,.45);display:flex;flex-wrap:wrap;gap:16px 22px;align-content:start;min-height:200px}
+.zone{flex:0 1 auto}.zone.wide{flex:1 1 220px}
+.zone h3{font-size:13px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.zone .note{font-size:13px;margin-top:6px;font-weight:600}
+.zone .cards{display:flex;flex-wrap:wrap;gap:8px}
+.zone .cards figure{margin:0;display:grid;gap:4px;justify-items:center}
+.zone .cards figcaption{font-size:11px;color:var(--mute);max-width:64px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.zone .txt{font-size:14px;color:var(--mute)}
+#banner{margin-top:12px;border-radius:14px;padding:12px 14px;background:var(--bg2);font-weight:600}
+#banner.hot{background:var(--red);color:#fff;animation:pulse 1.2s ease-in-out 2}
+@keyframes pulse{50%{transform:scale(1.02)}}
+#status{margin-top:12px;font-weight:700;font-size:18px}
+</style>
+<section id="game" hidden>
+  <div id="score"></div>
+  <div id="stats"></div>
+  <ul id="seats"></ul>
+  <div id="felt"></div>
+  <div id="banner" hidden></div>
+  <div id="status"></div>
+</section>
+
+<style>
+.c{--w:56px;width:var(--w);aspect-ratio:5/7;border-radius:calc(var(--w)*.13);background:#fbf8f1;color:#16130f;position:relative;display:grid;place-items:center;font-weight:800;flex:none;box-shadow:0 2px 0 rgba(0,0,0,.25),0 6px 14px rgba(0,0,0,.28);transition:transform .15s;user-select:none}
+.c.r{color:var(--red)}.c.j{color:#6b2bb8}
+.c .tl{position:absolute;top:calc(var(--w)*.06);left:calc(var(--w)*.08);font-size:calc(var(--w)*.24);line-height:1;text-align:center}
+.c .ct{font-size:calc(var(--w)*.5)}
+.c.b{background:repeating-linear-gradient(45deg,#8e1d18 0 5px,#b0342b 5px 10px);border:calc(var(--w)*.07) solid #fbf8f1}
+.c.dim{opacity:.35}
+.c.pk{cursor:pointer}
+#mine{margin-top:14px;background:var(--bg2);border-radius:18px;padding:14px}
+#mine .head{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+#hand{display:flex;flex-wrap:wrap;gap:10px;padding-top:16px;min-height:112px}
+#hand .c{--w:72px;cursor:pointer}
+#hand .c.sel{transform:translateY(-14px);outline:3px solid var(--acc)}
+#hand .c.no{cursor:default}
+.acts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:12px}
+.acts:empty{display:none}
+.acts .full{grid-column:1/-1}
+#extra .zone{margin-top:12px}
+#log{list-style:none;padding:0;margin:14px 0 0;font-size:13px;color:var(--mute)}
+#log li:last-child{color:var(--ink)}
+details{margin-top:14px;color:var(--mute);font-size:14px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink)}
+#toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140px);background:#fbf8f1;color:#16130f;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .25s;max-width:calc(100% - 28px);z-index:9}
+#toast:not(.on){visibility:hidden}
+#toast.on{transform:translate(-50%,0)}
+</style>
+<section id="minewrap" hidden>
+  <div id="mine">
+    <div class="head"><h2>Sua mão</h2><span class="mute" id="hc"></span></div>
+    <div id="hand"></div>
+    <div class="acts" id="cacts"></div>
+    <div class="acts" id="acts"></div>
+    <div id="extra"></div>
+  </div>
+  <ul id="log"></ul>
+  <details id="rules"><summary>Regras deste jogo</summary><p id="rtext"></p></details>
+  <div id="hostbar"></div>
+</section>
+
+<section id="offline" hidden></section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="core.js"></script>
+<script src="games/truco.js"></script>
+<script src="games/livre.js"></script>
+<script src="vendor/qrcode.js"></script>
+<script src="vendor/peerjs.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
