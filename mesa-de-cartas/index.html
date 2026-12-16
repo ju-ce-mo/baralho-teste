@@ -15,6 +15,7 @@
 <style>
 :root{--bg:#13603d;--bg2:#0c4a2e;--bg3:#083822;--ink:#f5f0e4;--mute:rgba(245,240,228,.72);--line:rgba(245,240,228,.26);--acc:#f4c542;--red:#c62a1f;--t0:#f4c542;--t1:#7cc4ff;color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
 html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 main{max-width:760px;margin:0 auto;padding:0 14px 40px}
@@ -72,7 +73,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
   </div>
   <div class="box">
     <h2>Sem internet?</h2>
-    <p class="mute">Todos usam o mesmo código e cada celular embaralha igual, sem nenhuma conexão. Cada um vê só as suas cartas; o juiz automático fica só no modo online.</p>
+    <p class="mute">Cartas: todos usam o mesmo código e cada celular embaralha igual, sem conexão. Papelitos: um celular só, passando de mão em mão.</p>
     <button class="g big" id="bOff" style="margin-top:8px">Jogar sem internet</button>
   </div>
   <p class="mute" style="margin-top:16px">Dica: no iPhone, abra no Safari, toque em Compartilhar e "Adicionar à Tela de Início" para usar como app e jogar sem internet.</p>
@@ -88,7 +89,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 .plist li button{min-height:38px;padding:0 10px;flex:none}
 .dot{width:9px;height:9px;border-radius:50%;background:#777;flex:none}.dot.on{background:#5fe08a}
 .tm{font-size:12px;font-weight:700;border-radius:6px;padding:1px 6px;color:#1d1606}
-.tm0{background:var(--t0)}.tm1{background:var(--t1)}
+.tm0{background:var(--t0)}.tm1{background:var(--t1)}.tm2{background:#ff9eb5}.tm3{background:#b7f07a}
 .games{display:grid;gap:8px;margin-top:10px}
 .games button{text-align:start;display:grid;gap:2px;padding:10px 14px;min-height:60px}
 .games button span{font-weight:400;font-size:14px;opacity:.8}
@@ -123,12 +124,19 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 #banner.hot{background:var(--red);color:#fff;animation:pulse 1.2s ease-in-out 2}
 @keyframes pulse{50%{transform:scale(1.02)}}
 #status{margin-top:12px;font-weight:700;font-size:18px}
+#timer{margin-top:12px;font-size:46px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;background:var(--bg2);border-radius:16px;padding:4px}
+#timer.warn{color:#ffb4a8}
+#notes{white-space:pre-line;font-size:15px}
+.bigword{font-size:clamp(30px,9vw,52px);font-weight:800;line-height:1.1;background:#fbf8f1;color:#16130f;border-radius:16px;padding:24px 18px;text-align:center;overflow-wrap:anywhere}
+textarea{font-size:16px;font-family:inherit;background:var(--bg3);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;resize:vertical}
 </style>
 <section id="game" hidden>
   <div id="score"></div>
   <div id="stats"></div>
   <ul id="seats"></ul>
+  <div id="notes" class="box" hidden></div>
   <div id="felt"></div>
+  <div id="timer" hidden></div>
   <div id="banner" hidden></div>
   <div id="status"></div>
 </section>
@@ -163,6 +171,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
   <div id="mine">
     <div class="head"><h2>Sua mão</h2><span class="mute" id="hc"></span></div>
     <div id="hand"></div>
+    <div id="form"></div>
     <div class="acts" id="cacts"></div>
     <div class="acts" id="acts"></div>
     <div id="extra"></div>
@@ -178,6 +187,7 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 <script src="core.js"></script>
 <script src="games/truco.js"></script>
 <script src="games/livre.js"></script>
+<script src="games/papelitos.js"></script>
 <script src="vendor/qrcode.js"></script>
 <script src="vendor/peerjs.min.js"></script>
 <script src="app.js"></script>
