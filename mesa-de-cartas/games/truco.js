@@ -152,11 +152,11 @@
     const buttons = [], cardButtons = [], extra = [];
     if (s.over) {
       banner = { hot: 1, text: me ? (s.over.team === my ? 'Seu time venceu a partida!' : 'O outro time venceu a partida.') : `${tname(s, s.over.team)} venceram a partida!` };
-      buttons.push({ label: 'Nova partida', a: { t: 'novo' } });
+      buttons.push({ label: 'Nova partida', a: { t: 'novo' }, pub: 1 });
     } else if (h.result) {
       const r = h.result;
       banner = { text: r.team < 0 ? 'Mão empatada: ninguém pontua.' : `${who(r.team)} ${r.why === 'correu' ? 'levou a mão (o outro time correu)' : 'ganhou a mão'}: +${h.mode === 'ferro' ? 'partida' : r.pts}` };
-      buttons.push({ label: 'Próxima mão', a: { t: 'next' } });
+      buttons.push({ label: 'Próxima mão', a: { t: 'next' }, pub: 1 });
     } else if (h.pending) {
       const p = h.pending;
       if (me && my !== p.by) {

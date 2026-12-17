@@ -73,8 +73,9 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
   </div>
   <div class="box">
     <h2>Sem internet?</h2>
-    <p class="mute">Cartas: todos usam o mesmo código e cada celular embaralha igual, sem conexão. Papelitos: um celular só, passando de mão em mão.</p>
+    <p class="mute">Jogos de cartas: todos usam o mesmo código e cada celular embaralha igual, sem conexão. Papelitos e Sueca: um celular só, passando de mão em mão.</p>
     <button class="g big" id="bOff" style="margin-top:8px">Jogar sem internet</button>
+    <button class="g big" id="bLan" style="margin-top:8px">Cada um no seu celular, sem internet (experimental)</button>
   </div>
   <p class="mute" style="margin-top:16px">Dica: no iPhone, abra no Safari, toque em Compartilhar e "Adicionar à Tela de Início" para usar como app e jogar sem internet.</p>
 </section>
@@ -127,6 +128,10 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
 #timer{margin-top:12px;font-size:46px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums;background:var(--bg2);border-radius:16px;padding:4px}
 #timer.warn{color:#ffb4a8}
 #notes{white-space:pre-line;font-size:15px}
+.zone.large .c{--w:120px}
+.zone.center .cards{justify-content:center}
+.zone.center h3{text-align:center}
+.say{font-size:clamp(20px,5.5vw,26px);font-weight:700;line-height:1.3;background:#fbf8f1;color:#16130f;border-radius:16px;padding:16px 18px}
 .bigword{font-size:clamp(30px,9vw,52px);font-weight:800;line-height:1.1;background:#fbf8f1;color:#16130f;border-radius:16px;padding:24px 18px;text-align:center;overflow-wrap:anywhere}
 textarea{font-size:16px;font-family:inherit;background:var(--bg3);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;resize:vertical}
 </style>
@@ -165,6 +170,10 @@ details{margin-top:14px;color:var(--mute);font-size:14px}
 summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var(--ink)}
 #toast{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translate(-50%,140px);background:#fbf8f1;color:#16130f;padding:12px 18px;border-radius:12px;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:transform .25s;max-width:calc(100% - 28px);z-index:9}
 #toast:not(.on){visibility:hidden}
+#pair{position:fixed;inset:0;background:rgba(4,20,12,.92);z-index:8;overflow:auto;padding:calc(16px + env(safe-area-inset-top)) 14px 24px}
+.pairbox{max-width:520px;margin:0 auto;background:var(--bg2);border-radius:18px;padding:18px;display:grid;gap:10px}
+.qrbig{background:#fff;border-radius:14px;padding:10px;justify-self:center;width:min(100%,340px)}
+.qrbig svg{display:block;width:100%;height:auto}
 #toast.on{transform:translate(-50%,0)}
 </style>
 <section id="minewrap" hidden>
@@ -183,12 +192,18 @@ summary{cursor:pointer;min-height:44px;display:flex;align-items:center;color:var
 
 <section id="offline" hidden></section>
 </main>
+<div id="pair" hidden></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <script src="core.js"></script>
 <script src="games/truco.js"></script>
-<script src="games/livre.js"></script>
+<script src="games/fodinha.js"></script>
+<script src="games/presidente.js"></script>
+<script src="games/piramide.js"></script>
+<script src="games/sueca.js"></script>
 <script src="games/papelitos.js"></script>
+<script src="games/livre.js"></script>
 <script src="vendor/qrcode.js"></script>
+<script src="vendor/jsqr.js"></script>
 <script src="vendor/peerjs.min.js"></script>
 <script src="app.js"></script>
 </body>

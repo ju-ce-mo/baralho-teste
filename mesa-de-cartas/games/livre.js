@@ -87,12 +87,12 @@
         ...(s.plays.some(p => p.up === false) ? [{ label: 'Duvidar: abrir a última jogada fechada', a: { t: 'reveal' }, hot: 1 }] : []),
         ...(s.plays.length ? [{ label: 'Pegar todas as jogadas', a: { t: 'takeAll' }, g: 1, confirm: 1 }] : []),
         { label: 'Comprar 1', a: { t: 'draw' } },
-        { label: 'Virar carta da mesa', a: { t: 'flip' }, g: 1 },
-        { label: '+1 aberta na mesa', a: { t: 'addU' }, g: 1 },
-        { label: '+1 fechada na mesa', a: { t: 'addD' }, g: 1 },
-        { label: 'Limpar jogadas', a: { t: 'clear' }, g: 1 },
+        { label: 'Virar carta da mesa', a: { t: 'flip' }, g: 1, pub: 1 },
+        { label: '+1 aberta na mesa', a: { t: 'addU' }, g: 1, pub: 1 },
+        { label: '+1 fechada na mesa', a: { t: 'addD' }, g: 1, pub: 1 },
+        { label: 'Limpar jogadas', a: { t: 'clear' }, g: 1, pub: 1 },
         { label: s.shown[seat] ? 'Esconder minha mão' : 'Mostrar minha mão', a: { t: 'show' }, g: 1 },
-        { label: 'Embaralhar e distribuir de novo', a: { t: 'deal' }, g: 1, confirm: 1 }
+        { label: 'Embaralhar e distribuir de novo', a: { t: 'deal' }, g: 1, confirm: 1, pub: 1 }
       ] : [],
       log: s.log.slice(-6)
     };

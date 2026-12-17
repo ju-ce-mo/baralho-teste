@@ -1,6 +1,6 @@
 /* Guarda o app no celular para abrir e jogar sem internet */
-const V = 'mesa-v2b-1';
-const FILES = ['./', 'index.html', 'core.js', 'app.js', 'games/truco.js', 'games/livre.js', 'games/papelitos.js', 'vendor/peerjs.min.js', 'vendor/qrcode.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
+const V = 'mesa-v2e-1';
+const FILES = ['./', 'index.html', 'core.js', 'app.js', 'games/truco.js', 'games/fodinha.js', 'games/presidente.js', 'games/piramide.js', 'games/sueca.js', 'games/papelitos.js', 'games/livre.js', 'vendor/peerjs.min.js', 'vendor/qrcode.js', 'vendor/jsqr.js', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
